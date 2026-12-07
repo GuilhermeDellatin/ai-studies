@@ -1,4 +1,5 @@
 import nltk
+from text_preprocessing import preprocess
 
 nltk.download("punkt_tab")
 
@@ -10,14 +11,10 @@ print(word_tokens)
 sentence_tokens = nltk.sent_tokenize(text)
 print(sentence_tokens)
 
-def preprocess(text: str) -> list[str]:
-    tokens = nltk.word_tokenize(text.lower())
-    return [word for word in tokens if word.isalnum()]
-
 documents = [
     "Machine learning é o aprendizado automático de máquinas a partir de dados.",
     "Ele permite que sistemas façam previsões e decisões sem programação explicita.",
-    "É usado em áreas como reconhecimento de voz, imagens e recomendação de conteúdo."
+    "É usado em áreas como reconhecimento de voz, imagens e recomendação de conteúdo.",
 ]
 
 preprocessed_docs = [" ".join(preprocess(doc)) for doc in documents]
