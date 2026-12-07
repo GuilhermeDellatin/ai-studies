@@ -1,4 +1,6 @@
+from scipy.sparse import spmatrix
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 from text_preprocessing import preprocess
 
 documents = [
@@ -21,4 +23,24 @@ vectorizer = TfidfVectorizer()
 tfidf_matrix = vectorizer.fit_transform(preprocessed_docs)
 
 query = "machine learning"
-query_vector = vectorizer.transform([query])
+
+
+def search_tfidf(
+    query: str, vectorizer: TfidfVectorizer, tfidf_matrix: spmatrix
+) -> list[tuple[int, float]]:
+
+    query_vector = vectorizer.transform([query])
+    similarities = cosine_similarity(tfidf_matrix, query_vector).flatten()
+    sorted_similarities = list(enumerate(similarities))
+    result = sorted(sorted_similarities, key=lambda x: x[1], reverse=True)
+
+    return result
+
+
+search_similarities = search_tfidf(
+    query=query, vectorizer=vectorizer, tfidf_matrix=tfidf_matrix
+)
+
+print(f"Top 10 documents for similarities score {query}:")
+for doc_index, score in search_similarities[:10]:
+    print(f"Document {doc_index}: {documents[doc_index]}")
