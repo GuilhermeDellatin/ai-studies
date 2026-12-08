@@ -1,10 +1,10 @@
 import os
 import shutil
-from whoosh.index import FileIndex, create_in
-from whoosh.fields import *
-from whoosh.qparser import QueryParser
-from text_preprocessing import preprocess_without_stopwords
 
+from text_preprocessing import preprocess_without_stopwords
+from whoosh.fields import *
+from whoosh.index import FileIndex, create_in
+from whoosh.qparser import QueryParser
 
 documents = [
     "Machine learning é um campo da inteligência artificial que permite que computadores aprendam padrões a partir de dados.",
