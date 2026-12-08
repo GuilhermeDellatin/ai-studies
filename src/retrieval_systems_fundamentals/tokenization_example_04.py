@@ -1,4 +1,5 @@
 import numpy as np
+from numpy.typing import NDArray
 from rank_bm25 import BM25Okapi
 from text_preprocessing import preprocess
 
@@ -22,10 +23,12 @@ bm25 = BM25Okapi(tokenized_docs)
 
 query = "machine learning"
 
-def search_bm25(query: str, bm25):
+
+def search_bm25(query: str, bm25: BM25Okapi) -> NDArray[np.float64]:
     tokenized_query = preprocess(query)
     results = bm25.get_scores(tokenized_query)
     return results
+
 
 results = search_bm25(query=query, bm25=bm25)
 
